@@ -192,7 +192,7 @@ export function clearTokenMetadataCache(): void {
 /// Formats a smallest-unit integer amount using resolved token metadata.
 /// Accepts `bigint` or a decimal string to avoid IEEE-754 precision loss.
 export function formatTokenAmount(
-  amount: bigint | string,
+  amount: bigint | string | number,
   metadata: Pick<TokenMetadata, "decimals" | "symbol">,
 ): string {
   return formatAmount(amount, metadata.decimals, metadata.symbol);
@@ -239,11 +239,11 @@ export function formatTokenTotals(
   const totals = new Map<string, bigint>();
   for (const item of items) {
     const amt = typeof item.amount === "bigint" ? item.amount : BigInt(item.amount);
-    totals.set(item.token, (totals.get(item.token) ?? 0n) + amt);
+    totals.set(item.token, (totals.get(item.token) ?? BigInt(0)) + amt);
   }
 
   const entries = Array.from(totals.entries());
-  const nonZero = entries.filter(([, total]) => total !== 0n);
+  const nonZero = entries.filter(([, total]) => total !== BigInt(0));
   const visible = nonZero.length > 0 ? nonZero : [entries[0]];
 
   return visible
