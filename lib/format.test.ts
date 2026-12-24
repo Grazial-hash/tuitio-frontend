@@ -1,8 +1,16 @@
 // Formatting helpers shared across pages and components.
 
 import { describe, it, expect } from "vitest";
-import { shortAddress, formatAmount, formatTimestamp, countdownTo } from "./format";
-import { TERM_STATUS_LABEL, TERM_STATUS_STYLE, GRANT_STATUS_LABEL } from "./format";
+import {
+  shortAddress,
+  formatAmount,
+  formatTimestamp,
+  countdownTo,
+  TERM_STATUS_LABEL,
+  TERM_STATUS_STYLE,
+  TERM_STATUS_MARKER,
+  GRANT_STATUS_LABEL,
+} from "./format";
 
 // A real testnet address, so the truncation assertions reflect what the UI
 // actually renders rather than a convenient short string.
@@ -153,6 +161,7 @@ describe("status label maps", () => {
   // means a disputed term that looks identical to a healthy one.
   it("styles every term status it labels", () => {
     expect(Object.keys(TERM_STATUS_STYLE).sort()).toEqual(Object.keys(TERM_STATUS_LABEL).sort());
+    expect(Object.keys(TERM_STATUS_MARKER).sort()).toEqual(Object.keys(TERM_STATUS_LABEL).sort());
   });
 
   it("covers every term status the contract can report", () => {
